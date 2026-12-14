@@ -430,7 +430,92 @@ exp5_polymer_summary <- exp5_rep_polymers |>
   ) |>
   arrange(sample_group, desc(mean_count))
 
+# Total microplastics: Mean ± SD, individual reps, and RSD% labels
+p_exp5_total <- exp5_total_summary |>
+  ggplot(aes(x = sample_group, y = mean_total)) +
+  geom_col(fill = "#90cdf4", color = "#1a365d", width = 0.55, alpha = 0.85) +
+  geom_errorbar(
+    aes(
+      ymin = pmax(0, mean_total - sd_total),
+      ymax = mean_total + sd_total
+    ),
+    width = 0.18,
+    linewidth = 0.7,
+    color = "#1a365d"
+  ) +
+  geom_point(
+    data = exp5_rep_totals,
+    aes(x = sample_group, y = total_microplastics),
+    color = "#1a202c",
+    size = 2.3,
+    alpha = 0.85
+  ) +
+  geom_text(
+    aes(
+      y = mean_total + sd_total,
+      label = if_else(
+        !is.na(rsd_total_pct),
+        sprintf("RSD: %.1f%%", rsd_total_pct),
+        "RSD: NA"
+      )
+    ),
+    vjust = -0.7,
+    size = 3.3,
+    fontface = "bold",
+    color = "#1a365d"
+  ) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.16))) +
+  labs(
+    title = "Experiment 5 Total Microplastic Reproducibility",
+    subtitle = "Bars = mean (± SD); points = individual replicates; labels = RSD%",
+    x = NULL,
+    y = "Total Microplastics (Count)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.minor = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
 
+# Individual polymers: Mean ± SD across sample groups with replicate points
+p_exp5_polymer <- exp5_polymer_summary |>
+  ggplot(aes(x = sample_group, y = mean_count)) +
+  geom_errorbar(
+    aes(
+      ymin = pmax(0, mean_count - sd_count),
+      ymax = mean_count + sd_count
+    ),
+    width = 0.18,
+    linewidth = 0.65,
+    color = "#1a365d"
+  ) +
+  geom_point(
+    data = exp5_rep_polymers,
+    aes(x = sample_group, y = n),
+    color = "#2b6cb0",
+    size = 1.8,
+    alpha = 0.65
+  ) +
+  geom_point(
+    color = "#1a202c",
+    size = 2.5
+  ) +
+  facet_wrap(~ identification, scales = "free_y") +
+  labs(
+    title = "Experiment 5 Reproducibility by Polymer Type",
+    subtitle = "Dark points = replicate mean (± SD); lighter points = individual replicates",
+    x = NULL,
+    y = "Polymer Count"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    panel.grid.minor = element_blank(),
+    plot.title = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 20, hjust = 1)
+  )
+
+print(p_exp5_total)
+print(p_exp5_polymer)
 
 ####Experiment 6####
 

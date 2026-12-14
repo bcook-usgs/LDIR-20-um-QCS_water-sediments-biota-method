@@ -1,1 +1,1 @@
-number,id,width_mm,height_mm,diameter_mm,aspect_ratio,area_mm2,perimeter_mm,eccentricity,circularity,solidity,identification,notes,match_type,quality,is_valid
+number,id,width_um,height_um,diameter_um,aspect_ratio,area_um2,perimeter_um,eccentricity,circularity,solidity,identification,notes,match_type,quality,is_valid
